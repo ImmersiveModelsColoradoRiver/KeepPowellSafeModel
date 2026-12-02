@@ -519,6 +519,12 @@ output$figure_description <- renderUI({HTML("This figure shows agreement for 22 
 From 2020 to 2024, the consumptive use upstream of Lake Powell ranged from 3.9 to 4.5 MAF. This consumptive use occurs during the summer.<br/><br/>
 In 2026, 1 MAF of water was released from Flaming Gorge to raise the elevation of Lake Powell. The Final EIS, published in 2026 by the Bureau of Reclamation (USBR) outlines a maximum of 1.2 MAF total potential releases from Flaming Gorge, Blue Mesa, and Navajo Reservoir.")})
 
+output$context <- renderUI({
+  tagList("The following link displays the current storage of major upper basin reservoirs who's storage can provide Additional Flow to Lake Powell: ", 
+    tags$a(href = "https://www.usbr.gov/uc/water/basin/", "Upper Basin Reservoir Storage", target = "_blank"),
+HTML("<br/>In 2026, USBR released an additional 1 MAF of water from Flaming Gorge Reservoir to supplement Lake Powell's critical storage. In the Final EIS, USBR outlined releasing up to a total of 1.2 MAF of additional water from Flaming Gorge, Blue Mesa, and Navajo Reservoir."))
+})
+
 output$contact_info <- renderUI(HTML("Please email all questions or issues to: <br/>
                                      Isabel Hinton - isabel.hinton@usu.edu <br/>
                                      David Rosenberg - david.rosenberg@usu.edu <br/>"))
@@ -555,7 +561,7 @@ ui <- fluidPage(
   
  tableOutput("past_decisions"),
   
-  h3("Context: "),
+  uiOutput("context"),
   h3("Assumptions and Data Sources: "),
   h3("Contact Information: "),
   uiOutput("contact_info")
